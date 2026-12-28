@@ -124,6 +124,11 @@ with rechte_spalte:
         st.plotly_chart(fig_co2, use_container_width=True)
         st.caption("Die CO₂e-Grafik zeigt ausschließlich die sendungsbezogenen Zustellfahrzeug-Emissionen. Zusätzliche Empfängerwege sind nicht Bestandteil dieser Grafik.")
 
+        y_max = df["Logistikkosten (€)"].max() * 1.15
+
+        fig.update_yaxes(
+            range=[0, y_max]
+    
     with reiter[1]:
         st.markdown("**Verteilungen über die Monte-Carlo-Durchläufe**")
         verteilungsdaten = ergebnisse[ergebnisse["Strategie"] != "Paketstation"]
