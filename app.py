@@ -120,8 +120,10 @@ with rechte_spalte:
         fig_km.update_yaxes(
             range=[0, 300],
             showgrid=True,
-            gridcolor="lightgray",
-            gridwidth=1
+            gridcolor="#808080",
+            gridwidth=1,
+            griddash="solid",
+            layer="below traces"
             )
         st.plotly_chart(fig_km, use_container_width=True)
         st.markdown("**CO₂e-Emissionen der drei Lieferkonzepte (ohne zusätzliche Empfängerwege)**")
