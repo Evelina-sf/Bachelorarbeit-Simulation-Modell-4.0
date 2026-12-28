@@ -13,7 +13,7 @@ from simulation import (
     run_monte_carlo, strategy_means,
 )
 
-ROT = "#a13737"
+ROT = "#b33d3d"
 ROT_HELL = "#FFB3B3"
 
 def tabelle_zentriert(daten, *, index_anzeigen=False, formatierung=None):
