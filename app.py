@@ -16,7 +16,6 @@ from simulation import (
 ROT = "#FF4B4B"
 ROT_HELL = "#FFB3B3"
 
-
 def tabelle_zentriert(daten, *, index_anzeigen=False, formatierung=None):
     """Formatiert Tabellen mit mittiger Ausrichtung und roter Kopfzeile."""
     stil = daten.style.set_properties(**{"text-align": "center"}).set_table_styles([
@@ -115,12 +114,15 @@ with rechte_spalte:
 
         st.markdown("**Logistikkosten der drei Lieferkonzepte**")
         fig_kosten = px.bar(mittelwerte, x="Strategie", y="Logistikkosten (€)", text_auto=".2f", color_discrete_sequence=[ROT])
+        fig_kosten.update_yaxes(range=[0, 250])
         st.plotly_chart(fig_kosten, use_container_width=True)
         st.markdown("**Fahrzeugkilometer der drei Lieferkonzepte**")
         fig_km = px.bar(mittelwerte, x="Strategie", y="Fahrzeugkilometer", text_auto=".1f", color_discrete_sequence=[ROT])
+        fig_kosten.update_yaxes(range=[0, 300])
         st.plotly_chart(fig_km, use_container_width=True)
         st.markdown("**CO₂e-Emissionen der drei Lieferkonzepte (ohne zusätzliche Empfängerwege)**")
         fig_co2 = px.bar(mittelwerte, x="Strategie", y="Fahrzeugemissionen (kg CO₂e)", text_auto=".2f", color_discrete_sequence=[ROT])
+        fig_kosten.update_yaxes(range=[0, 120])
         st.plotly_chart(fig_co2, use_container_width=True)
         st.caption("Die CO₂e-Grafik zeigt ausschließlich die sendungsbezogenen Zustellfahrzeug-Emissionen. Zusätzliche Empfängerwege sind nicht Bestandteil dieser Grafik.")
 
