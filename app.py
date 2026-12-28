@@ -114,7 +114,7 @@ with rechte_spalte:
 
         st.markdown("**Logistikkosten der drei Lieferkonzepte**")
         fig_kosten = px.bar(mittelwerte, x="Strategie", y="Logistikkosten (€)", text_auto=".2f", color_discrete_sequence=[ROT])
-        fig_kosten.update_yaxes(range=[0, 250])
+        fig_kosten.update_yaxes(range=[0, 250], showgrid=True, gridcolor="lightgray", gridwidth=1)      
         st.plotly_chart(fig_kosten, use_container_width=True)
         st.markdown("**Fahrzeugkilometer der drei Lieferkonzepte**")
         fig_km = px.bar(mittelwerte, x="Strategie", y="Fahrzeugkilometer", text_auto=".1f", color_discrete_sequence=[ROT])
