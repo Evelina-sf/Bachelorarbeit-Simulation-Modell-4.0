@@ -128,6 +128,7 @@ with rechte_spalte:
 
         fig.update_yaxes(
             range=[0, y_max]
+        )
     
     with reiter[1]:
         st.markdown("**Verteilungen über die Monte-Carlo-Durchläufe**")
