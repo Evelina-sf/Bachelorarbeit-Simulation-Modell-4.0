@@ -55,7 +55,7 @@ def run_monte_carlo(
         # Die Fehlzustellungen werden direkt aus der gezogenen Quote berechnet.
         # Es gibt keine zusätzliche Zufallsziehung für die konkrete Paketanzahl.
         failed = np.ceil(home_n * p_failed).astype(int) if home_n else np.zeros(runs, dtype=int)
-        vehicle_km = home_n * 0.93 + station_n * 0.60 + failed * 1.86
+        vehicle_km = (home_n - failed) * 0.93 + failed * 1.86 + station_n * 0.60
         fuel_litres = vehicle_km * fuel_l_per_km
         fuel_cost = fuel_litres * diesel_price
         logistics_cost = fixed_daily_cost + fuel_cost
