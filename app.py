@@ -116,7 +116,7 @@ with rechte_spalte:
         fig_kosten = px.bar(mittelwerte, x="Strategie", y="Logistikkosten (€)", text_auto=".2f", color_discrete_sequence=[ROT])    
         st.plotly_chart(fig_kosten, use_container_width=True)
         st.markdown("**Fahrzeugkilometer der drei Lieferkonzepte**")
-        fig_km = px.bar(mittelwerte, x="Strategie", y="Fahrzeugkilometer", text_auto=".1f", color_discrete_sequence=[ROT])
+        fig_km = px.bar(mittelwerte, x="Strategie", y="Fahrzeugkilometer", text_auto=".1f", color_discrete_sequence=[ROT], range_y=[0, 300])
         st.plotly_chart(fig_km.update_yaxes(range=[0, 300]), use_container_width=True)
         st.markdown("**CO₂e-Emissionen der drei Lieferkonzepte (ohne zusätzliche Empfängerwege)**")
         fig_co2 = px.bar(mittelwerte, x="Strategie", y="Fahrzeugemissionen (kg CO₂e)", text_auto=".2f", color_discrete_sequence=[ROT])
