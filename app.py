@@ -120,10 +120,11 @@ with rechte_spalte:
         st.plotly_chart(fig_km, use_container_width=True)
         st.markdown("**CO₂e-Emissionen der drei Lieferkonzepte (ohne zusätzliche Empfängerwege)**")
         fig_co2 = px.bar(mittelwerte, x="Strategie", y="Fahrzeugemissionen (kg CO₂e)", text_auto=".2f", color_discrete_sequence=[ROT])
-        fig_co2.update_yaxes(range=[0, 120])
         st.plotly_chart(fig_co2, use_container_width=True)
         st.caption("Die CO₂e-Grafik zeigt ausschließlich die sendungsbezogenen Zustellfahrzeug-Emissionen. Zusätzliche Empfängerwege sind nicht Bestandteil dieser Grafik.")
-
+        st.markdown("**Kraftstoffverbrauch der drei Lieferkonzepte**")
+        fig_kraftstoff = px.bar(mittelwerte, x="Strategie", y="Kraftstoffverbrauch (l)", text_auto=".2f", color_discrete_sequence=[ROT])
+        st.plotly_chart(fig_kraftstoff, use_container_width=True)
     
     with reiter[1]:
         st.markdown("**Verteilungen über die Monte-Carlo-Durchläufe**")
