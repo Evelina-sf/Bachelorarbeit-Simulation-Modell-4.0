@@ -128,7 +128,7 @@ def ecological_comparison(means: pd.DataFrame, recipient_table: pd.DataFrame) ->
             row = means.loc[means["Strategie"] == strategy].iloc[0]
             count = int(row["Paketstationspakete"])
             # recipient_table hat 160- und 80-Sendungs-Spalten; deren Werte werden passend gewählt.
-            per_trip_g = float(recipient_table.loc[mode, "Emissionen je Empfängerweg"])
+            per_trip_g = float(recipient_table.loc[mode, "Emissionen je Empfängerweg (g)"])
             # Bei reiner Haustürlieferung gibt es keine Empfängerwege zur Paketstation.
             recipient_values.append(per_trip_g * count / 1000.0 if count > 0 else np.nan)
         out[f"Empfänger CO₂e – {mode} (kg)"] = recipient_values
