@@ -109,9 +109,9 @@ def recipient_mode_impact(additional_distance_km: float = 1.52, package_count: i
         g_per_trip = data["emissions_g_per_person_km"] * additional_distance_km
         rows.append({
             "Verkehrsmittel": mode,
-            "Emissionen je Empfängerweg": g_per_trip,
-            f"Emissionen bei {package_count} Sendungen": g_per_trip * package_count / 1000,
-            f"Emissionen bei {package_count // 2} Sendungen": g_per_trip * (package_count // 2) / 1000,
+            "Emissionen je Empfängerweg (g)": g_per_trip,
+            f"Emissionen bei {package_count} Sendungen (kg)": g_per_trip * package_count / 1000,
+            f"Emissionen bei {package_count // 2} Sendungen (kg)": g_per_trip * (package_count // 2) / 1000,
         })
     return pd.DataFrame(rows).set_index("Verkehrsmittel")
 
